@@ -38,7 +38,13 @@ func TestCursorRoundTrip(t *testing.T) {
 	if !got.Start.Equal(want.Start) || got.ID != want.ID {
 		t.Fatalf("got %+v, want %+v", got, want)
 	}
-	if bytes.Contains([]byte(s), []byte("42")) {
+	// Check the decoded bytes for the plaintext JSON: a short substring like "42"
+	// appears in random base64 ciphertext by chance (~2% of runs).
+	raw, err := base64.RawURLEncoding.DecodeString(s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if bytes.Contains(raw, []byte(`"i":42`)) {
 		t.Fatalf("cursor is not opaque: %s", s)
 	}
 }

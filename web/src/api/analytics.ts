@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQueries, useQuery } from '@tanstack/react-query'
 import { api } from '@/api/client'
 import type { components, operations } from '@/api/generated/schema'
 import { ApiError } from '@/api/problem'
@@ -30,6 +30,20 @@ export function useVolume(query: VolumeQuery) {
       if (error) throw new ApiError(error)
       return data
     },
+  })
+}
+
+// useVolumes runs several volume queries at once, one result per query, in order.
+export function useVolumes(queries: VolumeQuery[]) {
+  return useQueries({
+    queries: queries.map((query) => ({
+      queryKey: [...analyticsKey, 'volume', query],
+      queryFn: async () => {
+        const { data, error } = await api.GET('/api/volume', { params: { query } })
+        if (error) throw new ApiError(error)
+        return data
+      },
+    })),
   })
 }
 
