@@ -22,6 +22,7 @@ import { LoginPage, RegisterPage } from '@/pages/auth'
 import { SettingsPage } from '@/pages/settings'
 import { TrendsPage } from '@/pages/trends'
 import { WellnessPage } from '@/pages/wellness'
+import { WrappedPage } from '@/pages/wrapped'
 import { ZonesPage } from '@/pages/zones'
 
 const pages: Partial<Record<string, ReactElement>> = {
@@ -38,6 +39,7 @@ const pages: Partial<Record<string, ReactElement>> = {
   '/settings': <SettingsPage />,
   '/trends': <TrendsPage />,
   '/wellness': <WellnessPage />,
+  '/wrapped': <WrappedPage />,
 }
 
 export const routes: RouteObject[] = [
